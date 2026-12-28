@@ -1,8 +1,27 @@
-# Video Library · Resume a training video
+# Training Video Library
 
 A React video player backed by Express and MongoDB. Open a lesson, watch a few seconds, then return to the lesson to resume at its saved timestamp.
 
 **Two playback paths** exist in this demo. [Video.js](frontend/src/components/Video.js) imports three clips directly for standalone playback. The [library](frontend/src/components/VideoList.js) reads lesson records from MongoDB. Only the library detail page saves progress through the API.
+
+## Playback sequence
+
+```mermaid
+sequenceDiagram
+  participant P as Lesson page
+  participant A as Express
+  participant D as MongoDB
+  P->>A: Request lesson by ID
+  A->>D: Read video record
+  D-->>A: Filename and saved seconds
+  A-->>P: Lesson details
+  P->>A: Request MP4
+  A-->>P: Video content
+  P->>A: Report playback position
+  A->>D: Update progress
+```
+
+If a lesson appears in the list but will not play, compare its `fileName` with the exact filename and capitalisation in [the videos folder](frontend/src/videos/).
 
 ## Run locally
 
