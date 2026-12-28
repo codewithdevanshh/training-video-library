@@ -14,7 +14,7 @@ mongoose.connect('mongodb://localhost:27017/training-module', {
 app.use('/api/videos', videoRoutes);
 
 // Serve static video files
-app.use('/videos', express.static(path.join(__dirname, '../frontend/public/videos')));
+app.use('/videos', express.static(path.join(__dirname, '../frontend/src/videos')));
 
 app.listen(5000, () => {
   console.log('Server is running on port 5000');
